@@ -1,7 +1,9 @@
 {
   "date": "2026-11-30",
   "alerted": {},
-  "orderFirstSeen": {},
+  "orderFirstSeen": {
+    "cb2931027f33403eafa9ce96f89f2310": "2026-11-30T17:30:23.791Z"
+  },
   "reportWritten": false,
-  "lastRun": "2026-11-30T17:25:15.212Z"
+  "lastRun": "2026-11-30T17:30:23.791Z"
 }
