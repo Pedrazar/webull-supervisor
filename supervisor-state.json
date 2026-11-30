@@ -1,7 +1,14 @@
 {
   "date": "2026-11-30",
-  "alerted": {},
+  "alerted": {
+    "source:wheel": {
+      "at": "2026-11-30T20:35:15.856Z",
+      "level": "warn",
+      "title": "NVDA wheel (webull-options-agent): status unknown",
+      "detail": "Couldn't read GitHub for this agent: TypeError: fetch failed"
+    }
+  },
   "orderFirstSeen": {},
   "reportWritten": false,
-  "lastRun": "2026-11-30T20:30:30.804Z"
+  "lastRun": "2026-11-30T20:35:15.856Z"
 }
