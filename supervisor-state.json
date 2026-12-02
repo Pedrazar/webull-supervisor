@@ -28,9 +28,16 @@
       "title": "NVDA wheel (webull-options-agent) hasn't run",
       "detail": "Last run 120 min ago (11:00 AM ET); it should run every 15 min.",
       "url": "https://github.com/Pedrazar/webull-options-agent/actions/workflows/wheel-agent.yml"
+    },
+    "gap:wheel:14": {
+      "at": "2026-12-02T19:00:28.822Z",
+      "level": "warn",
+      "title": "NVDA wheel (webull-options-agent) hasn't run",
+      "detail": "Last run 45 min ago (1:15 PM ET); it should run every 15 min.",
+      "url": "https://github.com/Pedrazar/webull-options-agent/actions/workflows/wheel-agent.yml"
     }
   },
   "orderFirstSeen": {},
   "reportWritten": false,
-  "lastRun": "2026-12-02T18:55:13.927Z"
+  "lastRun": "2026-12-02T19:00:28.822Z"
 }
