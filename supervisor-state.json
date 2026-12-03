@@ -7,9 +7,15 @@
       "title": "Stock day trader (webull-agent): run cancelled",
       "detail": "A run that started 10:50 AM ET ended \"cancelled\". Check whether a position or today's log was left behind. Further failures today won't alert again; the daily report counts them.",
       "url": "https://github.com/Pedrazar/webull-agent/actions/runs/47143385199"
+    },
+    "limit:spx-0dte": {
+      "at": "2026-12-03T18:20:21.526Z",
+      "level": "critical",
+      "title": "SPX 0DTE calls hit its daily limit",
+      "detail": "Today -$1060 (realized -$1060, open $0) vs limit -$1000. New entries for it are paused for the rest of today."
     }
   },
   "orderFirstSeen": {},
   "reportWritten": false,
-  "lastRun": "2026-12-03T18:15:16.298Z"
+  "lastRun": "2026-12-03T18:20:21.526Z"
 }
