@@ -100,6 +100,17 @@ export const RULES = {
   nvdaHighVolRv: 0.6,
   /** Day close vs price at call: a move smaller than this is "flat". */
   flatMove: 0.001,
+  /**
+   * Bias weights (2026-12-03). The daily trend used to be an all-or-nothing
+   * +1/0/-1 at weight 0.5, which made "buy" impossible whenever SPY sat
+   * under a falling MA20 (every day Nov 16 - Dec 1, through a rebound).
+   * Now it is a continuous score at a lower weight, so a strong morning can
+   * outvote a lagging trend. Not fitted to past data.
+   */
+  wTrend: 0.25,
+  wIntraday: 0.5,
+  /** Last close this far from MA20 (either way) = a full trend score of +-1. */
+  trendFullGap: 0.02,
 };
 
 export function computeDaily(completedOldestFirst: Bar[]): DailyFeatures | null {
@@ -122,6 +133,16 @@ export function trendOf(d: DailyFeatures): -1 | 0 | 1 {
   if (d.prevClose > d.ma20 && d.ma20 > d.ma50 && d.ma20 > d.ma20Prev5) return 1;
   if (d.prevClose < d.ma20 && d.ma20 < d.ma50 && d.ma20 < d.ma20Prev5) return -1;
   return 0;
+}
+
+/**
+ * Continuous trend score, -1 to +1: how far the last close is from MA20,
+ * scaled so trendFullGap away = full. Shrinks toward 0 as price climbs back
+ * to a falling average instead of staying at -1 until the averages cross.
+ * trendOf() still labels the regime; this feeds the bias.
+ */
+export function trendScore(d: DailyFeatures): number {
+  return r2(clamp((d.prevClose / d.ma20 - 1) / RULES.trendFullGap));
 }
 
 export function regimeOf(d: DailyFeatures, i: IntradayFeatures | null): Regime {
@@ -155,8 +176,9 @@ export function makeCalls(date: string, now: Date, late: boolean, spy: SymbolFea
   if (!i) notes.push("no SPY intraday bars yet: calls use the daily trend only, confidence halved");
   const regime = regimeOf(d, i);
   const trend = trendOf(d);
+  const tScore = trendScore(d);
   const intra = i ? clamp(i.movePct / RULES.fullIntradayMove) : 0;
-  const bias = r2(i ? 0.5 * trend + 0.5 * intra : 0.5 * trend);
+  const bias = r2(RULES.wTrend * tScore + (i ? RULES.wIntraday * intra : 0));
   const quality = i ? 1 : 0.5;
   const priceAtCall = i?.last ?? null;
 
@@ -164,6 +186,7 @@ export function makeCalls(date: string, now: Date, late: boolean, spy: SymbolFea
     `SPY regime ${regime}: last close ${d.prevClose.toFixed(2)} vs MA20 ${d.ma20.toFixed(2)} / MA50 ${d.ma50.toFixed(2)}, 20-day vol ${(d.rv20 * 100).toFixed(1)}%`,
   ];
   if (i) common.push(`SPY gapped ${pct(i.gapPct)} and is ${pct(i.movePct)} from the open at call time`);
+  common.push(`bias ${bias} = ${RULES.wTrend} x trend score ${tScore} (close ${pct(d.prevClose / d.ma20 - 1)} vs MA20) + ${RULES.wIntraday} x morning move ${r2(intra)}`);
 
   const calls: AgentCall[] = [];
 

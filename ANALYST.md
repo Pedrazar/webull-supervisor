@@ -16,6 +16,13 @@ not traded). Design doc: https://claude.ai/artifact/PNA6EA1QCjveupzidVT6zX
   MA50/slope, 20-day realized vol, gap), bias = 0.5 x trend + 0.5 x move
   from the open by call time. Thresholds in `RULES`; starting values, not
   fitted to past data.
+- **2026-12-03 change**: the daily trend in the bias is now a continuous
+  score (last close vs MA20, +-2% = full) at weight 0.25, plus 0.5 x the
+  morning move. Before, an all-or-nothing +-1 trend at weight 0.5 made a
+  buy impossible whenever SPY was under a falling MA20 (every day Nov 16 -
+  Dec 1). Regime labels and edges unchanged. The midday read uses the same
+  continuous score at its existing 0.2 weight. SCORECARD.md now compares
+  the analyst with always-buy and always-short on the same days.
 - `analystData.ts`: read-only bars (batch-bars D, already verified by
   webull-agent; bars M5, not yet verified live). Built not to depend on the
   daily bar timestamp convention.
