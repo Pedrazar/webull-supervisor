@@ -2,12 +2,12 @@
 
 For each 0DTE trade slot the analyst records whether it would buy a call, a put, or nothing: morning at ~10:15am ET, midday at ~12:15pm ET (a fresh read that may flip the morning). The agents still buy calls only; nothing here reaches them.
 
-9 days graded.
+10 days graded.
 
 ## Ready to switch on?
 
-- **SPY 0DTE (paper)**: not yet: 9/20 graded days, 2/8 call reads, put hit rate 44% < 55%, call hit rate 50% < 55%, 1/5 midday flips
-- **SPX 0DTE**: not yet: 9/20 graded days, 0/8 call reads, put hit rate 50% < 55%, 0/5 midday flips
+- **SPY 0DTE (paper)**: not yet: 10/20 graded days, 3/8 call reads, put hit rate 44% < 55%, call hit rate 33% < 55%, 1/5 midday flips
+- **SPX 0DTE**: not yet: 10/20 graded days, 1/8 call reads, put hit rate 50% < 55%, call hit rate 0% < 55%, 0/5 midday flips
 
 Bar (design doc): 20+ graded days, 8+ call and 8+ put reads, each side right 55%+ of the time, positive side edge, 5+ midday flips with at least half right.
 
@@ -15,12 +15,12 @@ Bar (design doc): 20+ graded days, 8+ call and 8+ put reads, each side right 55%
 
 | Agent | Slot | Reads (call / put / none) | Calls right | Puts right | Midday flips right | Picked side, hold to close | Side edge vs always-call |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| spy-0dte | morning | 0 / 7 / 2 | - | 2/7 | n/a | +$2161 | +$1681 |
-| spy-0dte | midday | 2 / 2 / 5 | 1/2 | 2/2 | 1/1 | +$1568 | +$1988 |
-| spy-0dte | all | 2 / 9 / 7 | 1/2 | 4/9 | 1/1 | +$3729 | +$3669 |
-| spx-0dte | morning | 0 / 6 / 3 | - | 2/6 | n/a | +$2589 | +$2109 |
-| spx-0dte | midday | 0 / 2 / 7 | - | 2/2 | - | +$1023 | +$1443 |
-| spx-0dte | all | 0 / 8 / 10 | - | 4/8 | - | +$3612 | +$3552 |
+| spy-0dte | morning | 0 / 7 / 3 | - | 2/7 | n/a | +$2161 | +$1398 |
+| spy-0dte | midday | 3 / 2 / 5 | 1/3 | 2/2 | 1/1 | +$1434 | +$1988 |
+| spy-0dte | all | 3 / 9 / 8 | 1/3 | 4/9 | 1/1 | +$3595 | +$3386 |
+| spx-0dte | morning | 0 / 6 / 4 | - | 2/6 | n/a | +$2589 | +$1826 |
+| spx-0dte | midday | 1 / 2 / 7 | 0/1 | 2/2 | - | +$889 | +$1443 |
+| spx-0dte | all | 1 / 8 / 11 | 0/1 | 4/8 | - | +$3478 | +$3269 |
 
 Hold to close: one SPY contract $1 in the money, bought at the ask at the read, valued at intrinsic at the 4pm close. The agents really use stops, trails and an earlier exit, so this grades the side choice, not the P&L the agent would have made. SPX is graded on the same SPY read and prices (about 10x the dollars).
 
@@ -28,6 +28,8 @@ Hold to close: one SPY contract $1 in the money, bought at the ask at the read, 
 
 | Date | SPY close | Slot | SPY read | Pick (SPY / SPX) | Call / put hold P&L | Put vs call spread at read | Agent did |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-03 | 739.18 | morning | 734.74 | none / none | +$283 / -$246 | 0.8% vs 0.4% | SPY call +$183, SPX call -$590 |
+| 2026-12-03 | 739.18 | midday | 739.61 | call ✗ / call ✗ | -$134 / -$6 | 1.1% vs 0.7% | SPY call -$71, SPX call -$470 |
 | 2026-12-02 | 738.86 | morning | 739.06 | none / none | -$154 / -$70 | 0.5% vs 0.8% | SPY call +$66, SPX call +$750 |
 | 2026-12-02 | 738.86 | midday | 738.71 | none / none | -$56 / -$58 | 1.8% vs 1.4% | SPY call +$49, SPX call +$660 |
 | 2026-12-01 | 739.05 | morning | 733.90 | put ✗ / put ✗ | +$355 / -$284 | 0.7% vs 0.8% | SPY call +$133, SPX call +$2000 |
@@ -46,7 +48,5 @@ Hold to close: one SPY contract $1 in the money, bought at the ask at the read, 
 | 2026-11-20 | 689.81 | midday | 701.64 | put ✓ / put ✓ | -$340 / +$919 | 0.3% vs 0.9% | SPY call -$180, SPX no entry |
 | 2026-11-19 | 715.87 | morning | 734.14 | put ✓ / put ✓ | -$349 / +$1529 | 0.5% vs 0.6% | SPY call -$179, SPX call -$1040 |
 | 2026-11-19 | 715.87 | midday | 719.62 | put ✓ / put ✓ | -$358 / +$104 | 0.7% vs 0.6% | SPY call -$200, SPX no entry |
-
-Not graded yet: 2026-12-03.
 
 Reads: [analyst/direction.jsonl](direction.jsonl). Grades: [analyst/direction-scores.jsonl](direction-scores.jsonl). Rules: [analystDirection.ts](../analystDirection.ts).

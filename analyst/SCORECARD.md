@@ -1,6 +1,6 @@
 # Analyst scorecard (shadow mode)
 
-The analyst makes one call per agent each trading day around 10:15am ET and controls nothing. 12 days graded since 2026-11-16. Following its calls would have cost **$398** across the three long-only agents.
+The analyst makes one call per agent each trading day around 10:15am ET and controls nothing. 13 days graded since 2026-11-16. Following its calls would have added **$664** across the three long-only agents.
 
 _A two-to-three-week record is a small sample: treat these numbers as a first read, not proof._
 
@@ -8,10 +8,10 @@ _A two-to-three-week record is a small sample: treat these numbers as a first re
 
 | Agent | Days | Calls (buy / short / sit out) | Direction right | Agent actual | If followed | Value added | Agent P&L on buy days | on sit-out/short days |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SPY 0DTE calls (paper) | 12 | 0 / 10 / 2 | 5 of 10 | -$804 | $0 | +$804 | $0 | -$804 |
-| SPX 0DTE calls | 12 | 0 / 9 / 3 | 5 of 9 | +$1100 | $0 | -$1100 | $0 | +$1100 |
-| Stock day trader (webull-agent) | 12 | 0 / 9 / 3 | 4 of 9 | +$102 | $0 | -$102 | $0 | +$102 |
-| NVDA wheel (webull-options-agent) | 12 | 0 / 12 / 0 | 5 of 12 | $0 | n/a | n/a | $0 | $0 |
+| SPY 0DTE calls (paper) | 13 | 0 / 10 / 3 | 5 of 10 | -$692 | $0 | +$692 | $0 | -$692 |
+| SPX 0DTE calls | 13 | 0 / 9 / 4 | 5 of 9 | +$40 | $0 | -$40 | $0 | +$40 |
+| Stock day trader (webull-agent) | 13 | 0 / 9 / 4 | 4 of 9 | -$12 | $0 | +$12 | $0 | -$12 |
+| NVDA wheel (webull-options-agent) | 13 | 0 / 13 / 0 | 5 of 13 | $0 | n/a | n/a | $0 | $0 |
 
 Direction right: buy and short calls only, SPY (NVDA for the wheel) from the price at the call to the close. If followed: buy = the agent's real result, sit out or short = $0 (the agents can only buy). The wheel holds for weeks, so it gets a direction grade only.
 
@@ -19,6 +19,7 @@ Direction right: buy and short calls only, SPY (NVDA for the wheel) from the pri
 
 | Date | Regime | SPY after call | SPY 0DTE | SPX 0DTE | Stocks | Wheel (NVDA after call) |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-03 | high_vol | +0.60% | sit out, actual +$112 (call missed $112) | sit out, actual -$1060 (call saved $1060) | sit out, actual -$114 (call saved $114) | short ✗ (+2.02%) |
 | 2026-12-02 | high_vol | -0.03% | sit out, actual +$115 (call missed $115) | sit out, actual +$1410 (call missed $1410) | sit out, actual +$15 (call missed $15) | short ✗ (+0.59%) |
 | 2026-12-01 | high_vol | +0.70% | short ✗, actual +$171 (call missed $171) | short ✗, actual +$1580 (call missed $1580) | short ✗, actual -$45 (call saved $45) | short ✗ (+0.08%) |
 | 2026-11-30 | high_vol | +0.41% | short ✗, actual +$209 (call missed $209) | short ✗, actual +$2240 (call missed $2240) | short ✗, actual -$60 (call saved $60) | short ✗ (+3.10%) |
@@ -31,7 +32,5 @@ Direction right: buy and short calls only, SPY (NVDA for the wheel) from the pri
 | 2026-11-18 | trend_down | -0.30% | short ✓, actual -$296 (call saved $296) | short ✓, actual -$1540 (call saved $1540) | short ✓, actual $0 | short ✓ (-2.45%) |
 | 2026-11-17 | trend_down | -0.66% | short ✓, actual -$291 (call saved $291) | short ✓, actual -$1400 (call saved $1400) | short ✓, actual $0 | short ✗ (+0.67%) |
 | 2026-11-16 | trend_down | -0.68% | short ✓, actual +$32 (call missed $32) | short ✓, actual +$410 (call missed $410) | short ✓, actual +$42 (call missed $42) | short ✓ (-2.30%) |
-
-Not graded yet: 2026-12-03 (waiting for the close or the agents' logs).
 
 Calls and their reasons: [analyst/calls.jsonl](calls.jsonl). Grades: [analyst/scores.jsonl](scores.jsonl). Rules: [analystRules.ts](../analystRules.ts).
