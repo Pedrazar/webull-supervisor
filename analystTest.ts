@@ -6,7 +6,7 @@
 
 import assert from "assert";
 import fs from "fs";
-import { Bar, computeDaily, makeCalls, regimeOf, trendOf, DayCalls } from "./analystRules";
+import { Bar, computeDaily, makeCalls, regimeOf, trendOf, trendScore, DayCalls } from "./analystRules";
 import { completedDays, featuresOf, oldestFirst, sessionBars, sessionClose } from "./analystData";
 import { gradeDay, scorecardMarkdown, totals, callSummary } from "./analystScore";
 import { parseLog } from "./logs";
@@ -127,6 +127,26 @@ test("rules: uptrend but falling morning = mixed bias, 0DTE sits out", () => {
   assert.equal(by["wheel"].confidence, 0, "no NVDA data = no wheel view");
 });
 
+test("rules: a rebound under a falling MA20 can still be a buy (Nov 25 - Dec 1 lesson)", () => {
+  // Down for 57 days, then 3 up days: the 20/50-day averages still say
+  // downtrend, but price is back near MA20. The old +-1 trend at weight 0.5
+  // capped bias at 0 here, so no morning could ever produce a buy.
+  const sd = dailySeries(57, 700, -0.003);
+  for (let k = 0; k < 3; k++) {
+    const prev = sd[sd.length - 1];
+    const close = prev.close * 1.006;
+    sd.push({ time: new Date(new Date(prev.time).getTime() + 864e5).toISOString(), open: prev.close, high: close * 1.001, low: prev.close * 0.999, close, volume: 1e6 });
+  }
+  const spy = featuresOf("SPY", sd, fiveMin(TODAY, lastClose(sd), 0.0006, "10:15"), TODAY);
+  assert.equal(trendOf(spy.daily!), -1, "averages still read downtrend");
+  assert.ok(trendScore(spy.daily!) > -1 && trendScore(spy.daily!) < 0, `partial trend score, got ${trendScore(spy.daily!)}`);
+  const day = makeCalls(TODAY, new Date(et(TODAY, "10:16")), false, spy, null);
+  assert.equal(day.regime, "trend_down");
+  const by = Object.fromEntries(day.calls.map((c) => [c.agent, c]));
+  assert.equal(by["spy-0dte"].call, "buy", `bias ${by["spy-0dte"].bias}`);
+  assert.ok(by["spy-0dte"].reasons.some((r) => r.includes("trend score")));
+});
+
 test("rules: no intraday bars halves confidence and notes it", () => {
   const spy = featuresOf("SPY", dailySeries(60, 600, 0.003), null, TODAY);
   const day = makeCalls(TODAY, new Date(et(TODAY, "10:16")), false, spy, null);
@@ -186,9 +206,14 @@ test("scorecard totals and markdown", () => {
   assert.equal(spx.days, 2);
   assert.equal(spx.valueAdded, 910);
   assert.equal(spx.pnlOnOtherDays, -910);
+  assert.equal(spx.baselineDays, 2);
+  assert.equal(spx.alwaysBuyHits, 1, "SPY rose after the call on 11-05");
+  assert.equal(spx.alwaysShortHits, 1, "SPY fell after the call on 11-06");
   const md = scorecardMarkdown([a, b], [dayCalls("2026-11-05", "buy", "buy"), dayCalls("2026-11-06", "sit_out", "short"), dayCalls("2026-11-09", "buy", "buy")], "2026-11-05");
   assert.match(md, /2 days graded since 2026-11-05/);
   assert.match(md, /Not graded yet: 2026-11-09/);
+  assert.match(md, /Against always-buy and always-short/);
+  assert.match(md, /\| SPX 0DTE calls \| 2 of 2 \(100%\) \| 1 of 2 \(50%\) \| 1 of 2 \(50%\) \| /);
   assert.match(md, /\| 2026-11-06 \|/);
   fs.mkdirSync("fixtures/out", { recursive: true });
   fs.writeFileSync("fixtures/out/SCORECARD.md", md);

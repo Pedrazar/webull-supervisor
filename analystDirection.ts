@@ -26,7 +26,7 @@
  * Pure functions only; analyst.ts does the I/O.
  */
 
-import { Bar, Call, DayCalls, IntradayFeatures, DailyFeatures, RULES as BASE, Regime, trendOf } from "./analystRules";
+import { Bar, Call, DayCalls, IntradayFeatures, DailyFeatures, RULES as BASE, Regime, trendOf, trendScore } from "./analystRules";
 import { LogEvent, eventsOn, round2 } from "./logs";
 import { nyMinutesOf } from "./marketHours";
 
@@ -176,10 +176,11 @@ export function middayRead(
   if (vwap === null) notes.push("no bar volume: VWAP counted as 0");
 
   const trend = trendOf(daily);
+  const tScore = trendScore(daily);
   const day = clamp(intraday.movePct / R.fullDayMove);
   const hour = hourAgo ? clamp((last.close / hourAgo.close - 1) / R.fullHourMove) : 0;
   const vw = vwap ? clamp((last.close / vwap - 1) / R.fullVwapGap) : 0;
-  const bias = r2(R.wTrend * trend + R.wDay * day + R.wHour * hour + R.wVwap * vw);
+  const bias = r2(R.wTrend * tScore + R.wDay * day + R.wHour * hour + R.wVwap * vw);
 
   const reads: SideRead[] = (["spy-0dte", "spx-0dte"] as ZeroDteAgent[]).map((agent) => {
     const edge = edgeFor(agent, regime);
@@ -189,7 +190,7 @@ export function middayRead(
 
   const reasons = [
     `SPY ${pct(intraday.movePct)} from the open, ${hourAgo ? pct(last.close / hourAgo.close - 1) : "?"} over the last hour, ${vwap ? `${pct(last.close / vwap - 1)} vs VWAP ${vwap.toFixed(2)}` : "no VWAP"}`,
-    `daily trend ${trend > 0 ? "up" : trend < 0 ? "down" : "flat"}, regime ${regime}`,
+    `daily trend ${trend > 0 ? "up" : trend < 0 ? "down" : "flat"} (score ${tScore}), regime ${regime}`,
     `bias ${bias} = ${R.wTrend} trend + ${R.wDay} day + ${R.wHour} hour + ${R.wVwap} VWAP`,
   ];
   return {

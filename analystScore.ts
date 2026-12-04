@@ -104,6 +104,14 @@ export interface AgentTotals {
   /** Agent P&L on days the analyst said buy, and on days it said sit out or short. */
   pnlOnBuyDays: number;
   pnlOnOtherDays: number;
+  /**
+   * Baselines over the same days, graded the same way: days with both
+   * prices, and how many of them an "always buy" / "always short" call
+   * would have got right. A one-way model scores close to one of these.
+   */
+  baselineDays: number;
+  alwaysBuyHits: number;
+  alwaysShortHits: number;
 }
 
 export function totals(scores: DayScore[]): AgentTotals[] {
@@ -125,6 +133,9 @@ export function totals(scores: DayScore[]): AgentTotals[] {
       valueAdded: longOnly ? round2(gs.reduce((s, g) => s + (g.valueAdded ?? 0), 0)) : null,
       pnlOnBuyDays: round2(gs.filter((g) => g.call === "buy").reduce((s, g) => s + g.actualPnl, 0)),
       pnlOnOtherDays: round2(gs.filter((g) => g.call !== "buy").reduce((s, g) => s + g.actualPnl, 0)),
+      baselineDays: gs.filter((g) => g.movePct !== null).length,
+      alwaysBuyHits: gs.filter((g) => g.movePct !== null && g.movePct > RULES.flatMove).length,
+      alwaysShortHits: gs.filter((g) => g.movePct !== null && g.movePct < -RULES.flatMove).length,
     };
   });
 }
@@ -159,6 +170,25 @@ export function scorecardMarkdown(scores: DayScore[], calls: DayCalls[], startDa
   }
   L.push("");
   L.push("Direction right: buy and short calls only, SPY (NVDA for the wheel) from the price at the call to the close. If followed: buy = the agent's real result, sit out or short = $0 (the agents can only buy). The wheel holds for weeks, so it gets a direction grade only.");
+  L.push("");
+  L.push("## Against always-buy and always-short");
+  L.push("");
+  L.push("| Agent | Analyst direction right | Always buy right | Always short right | Always buy P&L (agent actual) | Always sit out |");
+  L.push("| --- | --- | --- | --- | --- | --- |");
+  const rate = (h: number, n: number) => (n ? `${h} of ${n} (${Math.round((100 * h) / n)}%)` : "-");
+  for (const x of t) {
+    const longOnly = LONG_ONLY.includes(x.agent);
+    L.push(
+      `| ${nameOf(x.agent)} | ${rate(x.directionHits, x.directionGraded)} | ${rate(x.alwaysBuyHits, x.baselineDays)} | ${rate(x.alwaysShortHits, x.baselineDays)} | ${
+        longOnly ? usd(x.actual) : "n/a"
+      } | ${longOnly ? "$0" : "n/a"} |`
+    );
+  }
+  L.push("");
+  L.push(
+    "Always buy / always short: the same direction grade applied to every graded day, as if the call never changed (a flat close counts for neither). " +
+      "If the analyst's rate sits next to one of these and its calls are nearly all one way, it is following the trend, not reading the day."
+  );
   L.push("");
   L.push("## Day by day (newest first)");
   L.push("");
