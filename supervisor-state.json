@@ -1,28 +1,7 @@
 {
-  "date": "2026-12-03",
-  "alerted": {
-    "run-failed:webull-agent": {
-      "at": "2026-12-03T16:05:13.991Z",
-      "level": "critical",
-      "title": "Stock day trader (webull-agent): run cancelled",
-      "detail": "A run that started 10:50 AM ET ended \"cancelled\". Check whether a position or today's log was left behind. Further failures today won't alert again; the daily report counts them.",
-      "url": "https://github.com/Pedrazar/webull-agent/actions/runs/47143385199"
-    },
-    "limit:spx-0dte": {
-      "at": "2026-12-03T18:20:21.526Z",
-      "level": "critical",
-      "title": "SPX 0DTE calls hit its daily limit",
-      "detail": "Today -$1060 (realized -$1060, open $0) vs limit -$1000. New entries for it are paused for the rest of today."
-    },
-    "run-failed:wheel": {
-      "at": "2026-12-03T21:25:17.469Z",
-      "level": "critical",
-      "title": "NVDA wheel (webull-options-agent): run failure",
-      "detail": "A run that started 4:15 PM ET ended \"failure\". Check whether a position or today's log was left behind. Further failures today won't alert again; the daily report counts them.",
-      "url": "https://github.com/Pedrazar/webull-options-agent/actions/runs/47204607080"
-    }
-  },
+  "date": "2026-12-04",
+  "alerted": {},
   "orderFirstSeen": {},
-  "reportWritten": true,
-  "lastRun": "2026-12-03T21:55:14.646Z"
+  "reportWritten": false,
+  "lastRun": "2026-12-04T08:52:49.919Z"
 }
