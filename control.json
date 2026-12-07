@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T18:20:21.526Z",
+  "updated": "2026-12-07T17:50:15.767Z",
   "agents": {
     "webull-agent": {
       "mode": "paused",
@@ -16,7 +16,7 @@
     "spx-0dte": {
       "mode": "paused",
       "reason": "SPX 0DTE calls hit its daily limit",
-      "date": "2026-12-03",
+      "date": "2026-12-07",
       "by": "supervisor"
     },
     "spy-0dte": {
