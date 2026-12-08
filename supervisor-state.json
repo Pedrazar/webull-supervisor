@@ -1,14 +1,7 @@
 {
-  "date": "2026-12-07",
-  "alerted": {
-    "limit:spx-0dte": {
-      "at": "2026-12-07T17:50:15.767Z",
-      "level": "critical",
-      "title": "SPX 0DTE calls hit its daily limit",
-      "detail": "Today -$1150 (realized -$1150, open $0) vs limit -$1000. New entries for it are paused for the rest of today."
-    }
-  },
+  "date": "2026-12-08",
+  "alerted": {},
   "orderFirstSeen": {},
-  "reportWritten": true,
-  "lastRun": "2026-12-08T02:48:34.285Z"
+  "reportWritten": false,
+  "lastRun": "2026-12-08T14:00:23.462Z"
 }
