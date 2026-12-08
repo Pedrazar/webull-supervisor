@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-07T17:50:15.767Z",
+  "updated": "2026-12-08T20:25:17.055Z",
   "agents": {
     "webull-agent": {
       "mode": "paused",
-      "reason": "Paper account hit the combined daily limit",
-      "date": "2026-11-24",
+      "reason": "Stock day trader (webull-agent) hit its daily limit",
+      "date": "2026-12-08",
       "by": "supervisor"
     },
     "wheel": {
