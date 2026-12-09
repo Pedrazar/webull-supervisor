@@ -1,28 +1,28 @@
 {
-  "updated": "2026-12-08T20:25:17.055Z",
+  "updated": "2026-12-09T19:00:22.137Z",
   "agents": {
     "webull-agent": {
       "mode": "paused",
-      "reason": "Stock day trader (webull-agent) hit its daily limit",
-      "date": "2026-12-08",
+      "reason": "Paper account hit the combined daily limit",
+      "date": "2026-12-09",
       "by": "supervisor"
     },
     "wheel": {
       "mode": "paused",
       "reason": "Paper account hit the combined daily limit",
-      "date": "2026-11-24",
+      "date": "2026-12-09",
       "by": "supervisor"
     },
     "spx-0dte": {
       "mode": "paused",
       "reason": "SPX 0DTE calls hit its daily limit",
-      "date": "2026-12-07",
+      "date": "2026-12-09",
       "by": "supervisor"
     },
     "spy-0dte": {
       "mode": "paused",
-      "reason": "Paper account hit the combined daily limit",
-      "date": "2026-11-24",
+      "reason": "SPY 0DTE calls (paper) hit its daily limit",
+      "date": "2026-12-09",
       "by": "supervisor"
     }
   }
