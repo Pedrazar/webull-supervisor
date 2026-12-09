@@ -1,14 +1,7 @@
 {
-  "date": "2026-12-08",
-  "alerted": {
-    "limit:webull-agent": {
-      "at": "2026-12-08T20:25:17.055Z",
-      "level": "critical",
-      "title": "Stock day trader (webull-agent) hit its daily limit",
-      "detail": "Today -$246 (realized -$246, open $0) vs limit -$150. New entries for it are paused for the rest of today."
-    }
-  },
+  "date": "2026-12-09",
+  "alerted": {},
   "orderFirstSeen": {},
-  "reportWritten": true,
-  "lastRun": "2026-12-08T23:55:34.733Z"
+  "reportWritten": false,
+  "lastRun": "2026-12-09T14:00:25.352Z"
 }
