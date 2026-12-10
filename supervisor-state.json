@@ -1,26 +1,15 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "alerted": {
-    "limit:spx-0dte": {
-      "at": "2026-12-09T19:00:22.137Z",
+    "run-failed:webull-agent": {
+      "at": "2026-12-10T14:00:24.366Z",
       "level": "critical",
-      "title": "SPX 0DTE calls hit its daily limit",
-      "detail": "Today -$2030 (realized -$2030, open $0) vs limit -$1000. New entries for it are paused for the rest of today."
-    },
-    "limit:spy-0dte": {
-      "at": "2026-12-09T19:00:22.137Z",
-      "level": "critical",
-      "title": "SPY 0DTE calls (paper) hit its daily limit",
-      "detail": "Today -$236 (realized -$236, open $0) vs limit -$200. New entries for it are paused for the rest of today."
-    },
-    "limit:combined": {
-      "at": "2026-12-09T19:00:22.137Z",
-      "level": "critical",
-      "title": "Paper account hit the combined daily limit",
-      "detail": "All agents today: -$2266 vs limit -$1350. New entries for every paper agent are paused for the rest of today."
+      "title": "Stock day trader (webull-agent): run cancelled",
+      "detail": "A run that started 12:02 AM ET ended \"cancelled\". Check whether a position or today's log was left behind. Further failures today won't alert again; the daily report counts them.",
+      "url": "https://github.com/Pedrazar/webull-agent/actions/runs/48476489053"
     }
   },
   "orderFirstSeen": {},
-  "reportWritten": true,
-  "lastRun": "2026-12-10T03:57:27.078Z"
+  "reportWritten": false,
+  "lastRun": "2026-12-10T14:00:24.366Z"
 }
