@@ -7,9 +7,15 @@
       "title": "Stock day trader (webull-agent): run cancelled",
       "detail": "A run that started 1:33 AM ET ended \"cancelled\". Check whether a position or today's log was left behind. Further failures today won't alert again; the daily report counts them.",
       "url": "https://github.com/Pedrazar/webull-agent/actions/runs/48729312052"
+    },
+    "0dte-open:500 NVDA + -5x NVDA 2026-12-11 215 CALL": {
+      "at": "2026-12-11T20:35:12.054Z",
+      "level": "critical",
+      "title": "0DTE still open near the close",
+      "detail": "500 NVDA + -5x NVDA 2026-12-11 215 CALL is still held at 3:35 PM ET. An ITM SPY call left at expiry is exercised into shares. Close it by hand now."
     }
   },
   "orderFirstSeen": {},
   "reportWritten": false,
-  "lastRun": "2026-12-11T20:30:18.032Z"
+  "lastRun": "2026-12-11T20:35:12.054Z"
 }
