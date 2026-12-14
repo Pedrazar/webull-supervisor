@@ -14,7 +14,10 @@
       "detail": "Broker shows 500 NVDA + -5x NVDA 2027-01-08 215 CALL, but wheel-state.json has no open option."
     }
   },
-  "orderFirstSeen": {},
+  "orderFirstSeen": {
+    "97c5420a8d0c4821b58f2ef05105b6db": "2026-12-14T19:10:16.724Z",
+    "6d4c470e95c54b3199fac4e7c8599fd1": "2026-12-14T19:10:16.724Z"
+  },
   "reportWritten": false,
-  "lastRun": "2026-12-14T19:05:19.387Z"
+  "lastRun": "2026-12-14T19:10:16.724Z"
 }
