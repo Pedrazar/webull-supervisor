@@ -1,20 +1,7 @@
 {
-  "date": "2026-12-14",
-  "alerted": {
-    "wheel-mismatch:missing": {
-      "at": "2026-12-14T14:30:29.294Z",
-      "level": "warn",
-      "title": "Wheel position missing at broker",
-      "detail": "wheel-state.json says NVDA261211C00215000 is open, but the broker shows no NVDA option. Assigned, expired, or closed without a log line?"
-    },
-    "wheel-mismatch:extra": {
-      "at": "2026-12-14T14:35:14.478Z",
-      "level": "warn",
-      "title": "Wheel holds an option it doesn't know about",
-      "detail": "Broker shows 500 NVDA + -5x NVDA 2027-01-08 215 CALL, but wheel-state.json has no open option."
-    }
-  },
+  "date": "2026-12-15",
+  "alerted": {},
   "orderFirstSeen": {},
-  "reportWritten": true,
-  "lastRun": "2026-12-14T21:55:14.644Z"
+  "reportWritten": false,
+  "lastRun": "2026-12-15T10:35:48.041Z"
 }
