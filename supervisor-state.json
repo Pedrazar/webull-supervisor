@@ -1,15 +1,7 @@
 {
-  "date": "2026-12-15",
-  "alerted": {
-    "run-failed:webull-agent": {
-      "at": "2026-12-15T14:00:25.768Z",
-      "level": "critical",
-      "title": "Stock day trader (webull-agent): run cancelled",
-      "detail": "A run that started 5:59 AM ET ended \"cancelled\". Check whether a position or today's log was left behind. Further failures today won't alert again; the daily report counts them.",
-      "url": "https://github.com/Pedrazar/webull-agent/actions/runs/49524389740"
-    }
-  },
+  "date": "2026-12-16",
+  "alerted": {},
   "orderFirstSeen": {},
-  "reportWritten": true,
-  "lastRun": "2026-12-15T21:55:17.502Z"
+  "reportWritten": false,
+  "lastRun": "2026-12-16T06:21:10.507Z"
 }
