@@ -1,22 +1,7 @@
 {
-  "date": "2026-12-18",
-  "alerted": {
-    "run-failed:webull-agent": {
-      "at": "2026-12-18T18:25:16.367Z",
-      "level": "critical",
-      "title": "Stock day trader (webull-agent): run cancelled",
-      "detail": "A run that started 1:05 PM ET ended \"cancelled\". Check whether a position or today's log was left behind. Further failures today won't alert again; the daily report counts them.",
-      "url": "https://github.com/Pedrazar/webull-agent/actions/runs/50356452968"
-    },
-    "run-failed:wheel": {
-      "at": "2026-12-18T20:05:16.755Z",
-      "level": "critical",
-      "title": "NVDA wheel (webull-options-agent): run failure",
-      "detail": "A run that started 3:00 PM ET ended \"failure\". Check whether a position or today's log was left behind. Further failures today won't alert again; the daily report counts them.",
-      "url": "https://github.com/Pedrazar/webull-options-agent/actions/runs/50377221387"
-    }
-  },
+  "date": "2026-12-21",
+  "alerted": {},
   "orderFirstSeen": {},
-  "reportWritten": true,
-  "lastRun": "2026-12-18T21:55:20.545Z"
+  "reportWritten": false,
+  "lastRun": "2026-12-21T14:00:27.475Z"
 }
