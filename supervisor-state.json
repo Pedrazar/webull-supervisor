@@ -7,9 +7,16 @@
       "title": "Stock day trader (webull-agent) didn't start",
       "detail": "No run today by 09:40 ET. Dispatch it by hand if you still want today's session.",
       "url": "https://github.com/Pedrazar/webull-agent/actions/workflows/agent.yml"
+    },
+    "no-start:spy-0dte": {
+      "at": "2026-12-29T15:25:29.706Z",
+      "level": "critical",
+      "title": "SPY 0DTE calls (paper) didn't start",
+      "detail": "No run today by 10:25 ET. Dispatch it by hand if you still want today's session.",
+      "url": "https://github.com/Pedrazar/webull-spy-0dte-agent/actions/workflows/spy-0dte.yml"
     }
   },
   "orderFirstSeen": {},
   "reportWritten": false,
-  "lastRun": "2026-12-29T15:20:34.545Z"
+  "lastRun": "2026-12-29T15:25:29.706Z"
 }
