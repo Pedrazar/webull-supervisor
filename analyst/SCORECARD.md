@@ -1,6 +1,6 @@
 # Analyst scorecard (shadow mode)
 
-The analyst makes one call per agent each trading day around 10:15am ET and controls nothing. 30 days graded since 2026-11-16. Following its calls would have added **$6980** across the three long-only agents.
+The analyst makes one call per agent each trading day around 10:15am ET and controls nothing. 31 days graded since 2026-11-16. Following its calls would have added **$7360** across the three long-only agents.
 
 _A two-to-three-week record is a small sample: still check it against a longer backtest before trusting it._
 
@@ -8,10 +8,10 @@ _A two-to-three-week record is a small sample: still check it against a longer b
 
 | Agent | Days | Calls (buy / short / sit out) | Direction right | Agent actual | If followed | Value added | Agent P&L on buy days | on sit-out/short days |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SPY 0DTE calls (paper) | 30 | 2 / 11 / 17 | 7 of 13 | -$1220 | -$5 | +$1215 | -$5 | -$1215 |
-| SPX 0DTE calls | 30 | 2 / 10 / 18 | 7 of 12 | -$6290 | -$770 | +$5520 | -$770 | -$5520 |
-| Stock day trader (webull-agent) | 30 | 6 / 10 / 14 | 8 of 16 | -$221 | +$24 | +$245 | +$24 | -$245 |
-| NVDA wheel (webull-options-agent) | 30 | 0 / 22 / 8 | 9 of 22 | $0 | n/a | n/a | $0 | $0 |
+| SPY 0DTE calls (paper) | 31 | 2 / 11 / 18 | 7 of 13 | -$1220 | -$5 | +$1215 | -$5 | -$1215 |
+| SPX 0DTE calls | 31 | 2 / 10 / 19 | 7 of 12 | -$6670 | -$770 | +$5900 | -$770 | -$5900 |
+| Stock day trader (webull-agent) | 31 | 7 / 10 / 14 | 8 of 17 | -$221 | +$24 | +$245 | +$24 | -$245 |
+| NVDA wheel (webull-options-agent) | 31 | 0 / 22 / 9 | 9 of 22 | $0 | n/a | n/a | $0 | $0 |
 
 Direction right: buy and short calls only, SPY (NVDA for the wheel) from the price at the call to the close. If followed: buy = the agent's real result, sit out or short = $0 (the agents can only buy). The wheel holds for weeks, so it gets a direction grade only.
 
@@ -19,10 +19,10 @@ Direction right: buy and short calls only, SPY (NVDA for the wheel) from the pri
 
 | Agent | Analyst direction right | Always buy right | Always short right | Always buy P&L (agent actual) | Always sit out |
 | --- | --- | --- | --- | --- | --- |
-| SPY 0DTE calls (paper) | 7 of 13 (54%) | 14 of 30 (47%) | 12 of 30 (40%) | -$1220 | $0 |
-| SPX 0DTE calls | 7 of 12 (58%) | 14 of 30 (47%) | 12 of 30 (40%) | -$6290 | $0 |
-| Stock day trader (webull-agent) | 8 of 16 (50%) | 14 of 30 (47%) | 12 of 30 (40%) | -$221 | $0 |
-| NVDA wheel (webull-options-agent) | 9 of 22 (41%) | 15 of 30 (50%) | 13 of 30 (43%) | n/a | n/a |
+| SPY 0DTE calls (paper) | 7 of 13 (54%) | 14 of 31 (45%) | 13 of 31 (42%) | -$1220 | $0 |
+| SPX 0DTE calls | 7 of 12 (58%) | 14 of 31 (45%) | 13 of 31 (42%) | -$6670 | $0 |
+| Stock day trader (webull-agent) | 8 of 17 (47%) | 14 of 31 (45%) | 13 of 31 (42%) | -$221 | $0 |
+| NVDA wheel (webull-options-agent) | 9 of 22 (41%) | 15 of 31 (48%) | 14 of 31 (45%) | n/a | n/a |
 
 Always buy / always short: the same direction grade applied to every graded day, as if the call never changed (a flat close counts for neither). If the analyst's rate sits next to one of these and its calls are nearly all one way, it is following the trend, not reading the day.
 
@@ -30,6 +30,7 @@ Always buy / always short: the same direction grade applied to every graded day,
 
 | Date | Regime | SPY after call | SPY 0DTE | SPX 0DTE | Stocks | Wheel (NVDA after call) |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-30 | range | -0.88% | sit out, actual $0 | sit out, actual -$380 (call saved $380) | buy ✗, actual $0 | sit out (-1.17%) |
 | 2026-12-29 | range | -0.09% | sit out, actual $0 | sit out, actual -$380 (call saved $380) | buy ✗, actual $0 | sit out (-1.03%) |
 | 2026-12-28 | range | +0.14% | buy ✓, actual $0 | buy ✓, actual -$400 | buy ✓, actual $0 | sit out (+1.29%) |
 | 2026-12-24 | range | +0.05% | buy ✗, actual -$5 | buy ✗, actual -$370 | buy ✗, actual +$108 | sit out (-0.79%) |
@@ -59,8 +60,5 @@ Always buy / always short: the same direction grade applied to every graded day,
 | 2026-11-19 | trend_down | -2.49% | short ✓, actual -$379 (call saved $379) | short ✓, actual -$1040 (call saved $1040) | short ✓, actual +$96 (call missed $96) | short ✓ (-5.84%) |
 | 2026-11-18 | trend_down | -0.30% | short ✓, actual -$296 (call saved $296) | short ✓, actual -$1540 (call saved $1540) | short ✓, actual $0 | short ✓ (-2.45%) |
 | 2026-11-17 | trend_down | -0.66% | short ✓, actual -$291 (call saved $291) | short ✓, actual -$1400 (call saved $1400) | short ✓, actual $0 | short ✗ (+0.67%) |
-| 2026-11-16 | trend_down | -0.68% | short ✓, actual +$32 (call missed $32) | short ✓, actual +$410 (call missed $410) | short ✓, actual +$42 (call missed $42) | short ✓ (-2.30%) |
-
-Not graded yet: 2026-12-30 (waiting for the close or the agents' logs).
 
 Calls and their reasons: [analyst/calls.jsonl](calls.jsonl). Grades: [analyst/scores.jsonl](scores.jsonl). Rules: [analystRules.ts](../analystRules.ts).
