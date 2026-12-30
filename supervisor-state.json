@@ -1,7 +1,15 @@
 {
   "date": "2026-12-30",
-  "alerted": {},
+  "alerted": {
+    "no-start:webull-agent": {
+      "at": "2026-12-30T14:40:22.309Z",
+      "level": "critical",
+      "title": "Stock day trader (webull-agent) didn't start",
+      "detail": "No run today by 09:40 ET. Dispatch it by hand if you still want today's session.",
+      "url": "https://github.com/Pedrazar/webull-agent/actions/workflows/agent.yml"
+    }
+  },
   "orderFirstSeen": {},
   "reportWritten": false,
-  "lastRun": "2026-12-30T14:35:20.395Z"
+  "lastRun": "2026-12-30T14:40:22.309Z"
 }
