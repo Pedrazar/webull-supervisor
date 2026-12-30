@@ -14,9 +14,15 @@
       "title": "SPY 0DTE calls (paper) didn't start",
       "detail": "No run today by 10:25 ET. Dispatch it by hand if you still want today's session.",
       "url": "https://github.com/Pedrazar/webull-spy-0dte-agent/actions/workflows/spy-0dte.yml"
+    },
+    "source:broker": {
+      "at": "2026-12-30T20:10:20.365Z",
+      "level": "warn",
+      "title": "Broker status unknown",
+      "detail": "Couldn't read Webull positions/orders: Error: Webull GET /trading/assets/positions/list failed: 417 {\"message\":\"System error.\",\"error_code\":\"OPENAPI_SYSTEM_ERROR\"}"
     }
   },
   "orderFirstSeen": {},
   "reportWritten": false,
-  "lastRun": "2026-12-30T20:05:13.769Z"
+  "lastRun": "2026-12-30T20:10:20.365Z"
 }
