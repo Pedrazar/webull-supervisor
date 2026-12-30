@@ -27,9 +27,16 @@
       "title": "Stock day trader (webull-agent): run failure",
       "detail": "A run that started 3:13 PM ET ended \"failure\". Check whether a position or today's log was left behind. Further failures today won't alert again; the daily report counts them.",
       "url": "https://github.com/Pedrazar/webull-agent/actions/runs/52831130795"
+    },
+    "run-failed:wheel": {
+      "at": "2026-12-30T20:20:37.635Z",
+      "level": "critical",
+      "title": "NVDA wheel (webull-options-agent): run failure",
+      "detail": "A run that started 3:15 PM ET ended \"failure\". Check whether a position or today's log was left behind. Further failures today won't alert again; the daily report counts them.",
+      "url": "https://github.com/Pedrazar/webull-options-agent/actions/runs/52831493241"
     }
   },
   "orderFirstSeen": {},
   "reportWritten": false,
-  "lastRun": "2026-12-30T20:15:18.129Z"
+  "lastRun": "2026-12-30T20:20:37.635Z"
 }
