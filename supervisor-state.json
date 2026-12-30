@@ -20,9 +20,16 @@
       "level": "warn",
       "title": "Broker status unknown",
       "detail": "Couldn't read Webull positions/orders: Error: Webull GET /trading/assets/positions/list failed: 417 {\"message\":\"System error.\",\"error_code\":\"OPENAPI_SYSTEM_ERROR\"}"
+    },
+    "run-failed:webull-agent": {
+      "at": "2026-12-30T20:15:18.129Z",
+      "level": "critical",
+      "title": "Stock day trader (webull-agent): run failure",
+      "detail": "A run that started 3:13 PM ET ended \"failure\". Check whether a position or today's log was left behind. Further failures today won't alert again; the daily report counts them.",
+      "url": "https://github.com/Pedrazar/webull-agent/actions/runs/52831130795"
     }
   },
   "orderFirstSeen": {},
   "reportWritten": false,
-  "lastRun": "2026-12-30T20:10:20.365Z"
+  "lastRun": "2026-12-30T20:15:18.129Z"
 }
