@@ -1,42 +1,14 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "alerted": {
-    "no-start:webull-agent": {
-      "at": "2026-12-30T14:40:22.309Z",
-      "level": "critical",
-      "title": "Stock day trader (webull-agent) didn't start",
-      "detail": "No run today by 09:40 ET. Dispatch it by hand if you still want today's session.",
-      "url": "https://github.com/Pedrazar/webull-agent/actions/workflows/agent.yml"
-    },
-    "no-start:spy-0dte": {
-      "at": "2026-12-30T15:25:20.277Z",
-      "level": "critical",
-      "title": "SPY 0DTE calls (paper) didn't start",
-      "detail": "No run today by 10:25 ET. Dispatch it by hand if you still want today's session.",
-      "url": "https://github.com/Pedrazar/webull-spy-0dte-agent/actions/workflows/spy-0dte.yml"
-    },
     "source:broker": {
-      "at": "2026-12-30T20:10:20.365Z",
+      "at": "2026-12-31T14:00:29.753Z",
       "level": "warn",
       "title": "Broker status unknown",
-      "detail": "Couldn't read Webull positions/orders: Error: Webull GET /trading/assets/positions/list failed: 417 {\"message\":\"System error.\",\"error_code\":\"OPENAPI_SYSTEM_ERROR\"}"
-    },
-    "run-failed:webull-agent": {
-      "at": "2026-12-30T20:15:18.129Z",
-      "level": "critical",
-      "title": "Stock day trader (webull-agent): run failure",
-      "detail": "A run that started 3:13 PM ET ended \"failure\". Check whether a position or today's log was left behind. Further failures today won't alert again; the daily report counts them.",
-      "url": "https://github.com/Pedrazar/webull-agent/actions/runs/52831130795"
-    },
-    "run-failed:wheel": {
-      "at": "2026-12-30T20:20:37.635Z",
-      "level": "critical",
-      "title": "NVDA wheel (webull-options-agent): run failure",
-      "detail": "A run that started 3:15 PM ET ended \"failure\". Check whether a position or today's log was left behind. Further failures today won't alert again; the daily report counts them.",
-      "url": "https://github.com/Pedrazar/webull-options-agent/actions/runs/52831493241"
+      "detail": "Couldn't read Webull positions/orders: Error: Webull GET /trading/assets/positions/list failed: 403 {\"message\":\"Invalid account or insufficient permissions.\",\"error_code\":\"ACCOUNT_ACCESS_DENIED\"}"
     }
   },
   "orderFirstSeen": {},
-  "reportWritten": true,
-  "lastRun": "2026-12-31T01:14:36.784Z"
+  "reportWritten": false,
+  "lastRun": "2026-12-31T14:00:29.753Z"
 }
